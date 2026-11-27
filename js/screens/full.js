@@ -1,6 +1,6 @@
 // [10] Plná verze: the closing "what you get" screen.
-import { h, screenHead, mark } from '../ui.js';
-import { BUY_URL, AUDIT_URL, LIMITS } from '../config.js';
+import { h, screenHead } from '../ui.js';
+import { BUY_URL, SPECAI_URL, DEMO_NOTE, LIMITS } from '../config.js';
 
 // Each flow: nodes in order. demo:true = part of this demo, otherwise only in the full version.
 const FLOWS = [
@@ -50,6 +50,30 @@ const COMPARE = [
   ['Propojení', 'Každý modul zvlášť', 'Propojený ekosystém: jedna změna se propíše všude'],
 ];
 
+/** Draft mark → approved mark, one symmetric SVG (same size, same gaps, arrow on the axis). */
+function transition() {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 136 38');
+  svg.setAttribute('class', 'full-transition');
+  svg.setAttribute('aria-hidden', 'true');
+  const corners = 'M2 12V2h10M26 2h10v10M36 26v10H26M12 36H2V26';
+  const add = (tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    svg.append(el);
+  };
+  // left: draft (dashed square)
+  add('path', { d: corners, class: 'mark-corners' });
+  add('rect', { x: 13, y: 13, width: 12, height: 12, class: 'mark-draft' });
+  // arrow, centred between the two marks (38 … 98, axis y = 19)
+  add('path', { d: 'M56 19h22M72 13l6 6-6 6', class: 'full-transition-arrow' });
+  // right: approved (solid square), mirrored position
+  add('path', { d: corners, class: 'mark-corners', transform: 'translate(98 0)' });
+  add('rect', { x: 111, y: 13, width: 12, height: 12, class: 'mark-square' });
+  return svg;
+}
+
 export function render() {
   return h(
     'div',
@@ -58,18 +82,13 @@ export function render() {
     h(
       'section',
       { class: 'full-hero' },
-      h('div', { class: 'full-hero-mark', aria: { hidden: 'true' } }, mark('draft', 72), h('span', { class: 'full-arrow' }, '→'), mark('approved', 72)),
+      transition(),
       h(
         'div',
         null,
         h('p', { class: 'full-lead' }, 'Tuhle ukázku máte v jednom telefonu. Plnou verzi má', h('br'), h('span', { class: 'hl' }, 'celý tým, propojenou a podle zákona.')),
         h('p', { class: 'muted' }, 'Stavím ji na míru vašemu provozu: vaše směny, vaše pravidla, vaše grafika. Nic z toho, co jste si tu vyzkoušeli, nezahodíte.'),
-        h(
-          'div',
-          { class: 'row', style: { 'margin-top': '20px' } },
-          h('a', { class: 'btn btn-primary', href: BUY_URL, target: '_blank', rel: 'noopener' }, 'Chci plnou verzi →'),
-          h('a', { class: 'btn', href: AUDIT_URL, target: '_blank', rel: 'noopener' }, 'Audit zdarma, 30 minut'),
-        ),
+        h('button', { type: 'button', class: 'btn btn-ghost full-jump', onclick: () => document.getElementById('jak-zacit')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, 'Jak začít ↓'),
       ),
     ),
 
@@ -118,11 +137,12 @@ export function render() {
 
     h(
       'section',
-      { class: 'full-close' },
+      { class: 'full-close', id: 'jak-zacit', tabindex: '-1', aria: { labelledby: 'start-h' } },
       h('p', { class: 'label' }, '// Jak začít'),
-      h('h2', { class: 'h-section' }, 'Začneme auditem zdarma'),
+      h('h2', { class: 'h-section', id: 'start-h' }, 'Začneme auditem zdarma'),
       h('p', { class: 'muted' }, 'Za 30 minut projdeme, co vás v provozu zdržuje nejvíc, a řeknu vám na rovinu, co se vyplatí postavit a co ne. Bez závazku.'),
-      h('div', { class: 'row', style: { 'margin-top': '16px' } }, h('a', { class: 'btn', href: BUY_URL, target: '_blank', rel: 'noopener' }, 'Domluvit audit →')),
+      h('div', { class: 'row', style: { 'margin-top': '16px' } }, h('a', { class: 'btn btn-primary', href: BUY_URL, target: '_blank', rel: 'noopener' }, 'Chci plnou verzi →')),
+      h('p', { class: 'small faint', style: { 'margin-top': '16px' } }, DEMO_NOTE + '. ', h('a', { href: SPECAI_URL, target: '_blank', rel: 'noopener' }, 'specai.cz')),
     ),
   );
 }

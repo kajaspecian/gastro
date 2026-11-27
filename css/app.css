@@ -342,8 +342,9 @@ tfoot td { font-weight: 600; border-top: 1px solid var(--line-strong); }
 
 /* [10] Plná verze */
 .full-hero { display: grid; gap: var(--space-6); align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-6); background-image: linear-gradient(var(--panel-2) 1px, transparent 1px), linear-gradient(90deg, var(--panel-2) 1px, transparent 1px); background-size: 24px 24px; }
-.full-hero-mark { display: flex; align-items: center; gap: var(--space-4); }
-.full-arrow { font: 700 28px/1 var(--font-mono); color: var(--signal-ink); }
+.full-transition { width: 220px; max-width: 100%; height: auto; justify-self: center; overflow: visible; }
+.full-transition-arrow { fill: none; stroke: var(--signal-ink); stroke-width: 2.5; stroke-linecap: square; }
+.full-jump { margin-top: var(--space-4); padding-left: 0; }
 .full-lead { margin: 0 0 var(--space-3); font-family: var(--font-display); font-variation-settings: "wdth" 115; font-weight: 800; font-size: 28px; line-height: 1.12; letter-spacing: -0.01em; }
 .full-lead .hl { color: var(--signal-ink); }
 .full .h-section { margin-top: var(--space-2); }
@@ -377,3 +378,11 @@ table.cmp td.cmp-full { color: var(--ink); }
   table.cmp td::before { content: attr(data-l); display: block; font: 500 11px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin-top: 6px; }
   table.cmp td.cmp-full::before { color: var(--signal-ink); }
 }
+
+/* banner pointing to [10] after a few minutes */
+.promo { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(var(--nav-h) + 12px); display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-3); align-items: start; background: var(--panel); border: 1px dashed var(--signal-ink); border-radius: var(--radius); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); }
+.promo .label { margin-bottom: 2px; }
+.promo-h { margin: 0 0 var(--space-3); font-weight: 600; line-height: 1.4; }
+.promo-mark { padding-top: 4px; }
+.promo-close { margin: -4px -4px 0 0; }
+@media (min-width: 960px) { .promo { left: auto; right: 24px; bottom: 24px; width: 380px; } }

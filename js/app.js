@@ -1,6 +1,7 @@
 // App shell: header, navigation, router, footer CTA.
 import { h, mark, icon } from './ui.js';
 import { upsellBox } from './upsell.js';
+import { startPromo } from './promo.js';
 import { load, subscribe, storageOk, storageError } from './store.js';
 import { AUDIT_URL, BUY_URL, SPECAI_URL, DEMO_NOTE, EXPORT_CREDIT, APP_VERSION } from './config.js';
 
@@ -42,7 +43,7 @@ export function go(path) {
   location.hash = `#/${path}`;
 }
 
-function header() {
+function header(route) {
   return h(
     'header',
     { class: 'topbar' },
@@ -51,7 +52,8 @@ function header() {
       { class: 'topbar-in' },
       h('a', { class: 'brand', href: '#/', aria: { label: 'SpecAI – ukázka pro kavárny, přehled' } }, mark('approved', 24), h('span', { class: 'wordmark' }, 'SPECAI'), h('span', { class: 'brand-sub' }, '/ gastro')),
       h('p', { class: 'demo-badge', role: 'note' }, DEMO_NOTE),
-      h('a', { class: 'btn btn-sm buy-btn', href: BUY_URL, target: '_blank', rel: 'noopener' }, 'Chci plnou verzi →'),
+      // hidden on [10]: that screen has its own single call to action
+      route.path === 'plna-verze' ? null : h('a', { class: 'btn btn-sm btn-primary buy-btn', href: BUY_URL, target: '_blank', rel: 'noopener' }, 'Chci plnou verzi →'),
     ),
     !storageOk() ? h('p', { class: 'store-warn', role: 'alert' }, storageError() || 'Data se neukládají.') : null,
   );
@@ -159,10 +161,12 @@ function render() {
   }
 
   root.replaceChildren(
-    header(),
+    ...[
+    header(route),
     h('div', { class: 'shell' }, nav(route), h('main', { id: 'main', tabindex: '-1' }, content, route.path === 'plna-verze' ? null : upsellBox(route.path))),
-    footer(),
+    route.path === 'plna-verze' ? null : footer(),
     h('div', { class: 'print-only print-foot' }, EXPORT_CREDIT),
+    ].filter(Boolean),
   );
   document.title = `${route.title} · Kavárna – ukázka SpecAI`;
 
@@ -199,6 +203,7 @@ window.addEventListener('afterprint', () => delete document.documentElement.data
 load();
 subscribe(() => render());
 render();
+startPromo();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

@@ -1,6 +1,6 @@
 // Offline support: precache the whole (small) app, serve cache-first.
 // Bump CACHE on every release. tests/sw.test.js checks that ASSETS lists every file.
-const CACHE = 'specai-gastro-v0.2.0';
+const CACHE = 'specai-gastro-v0.3.0';
 const ASSETS = [
   './',
   'index.html',
@@ -32,6 +32,7 @@ const ASSETS = [
   'js/screens/availability.js',
   'js/screens/common.js',
   'js/screens/dashboard.js',
+  'js/screens/full.js',
   'js/screens/data.js',
   'js/screens/operations.js',
   'js/screens/pricing.js',

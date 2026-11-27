@@ -1,7 +1,8 @@
 // "Co vám přinese plná verze?" — one box per screen, plus the audit strip.
+// The header button "Chci plnou verzi" goes to BUY_URL; this box links to the closing screen.
 // Edit the texts here; links come from config.js.
 import { h } from './ui.js';
-import { AUDIT_URL, BUY_URL } from './config.js';
+import { AUDIT_URL } from './config.js';
 
 export const UPSELL = {
   '': [
@@ -11,7 +12,7 @@ export const UPSELL = {
   ],
   tym: [
     'Neomezený počet lidí a víc provozoven.',
-    'Každý má vlastní přihlášení a vidí jen své směny a hodiny.',
+    'Účty pro zaměstnance: každý má vlastní přihlášení a vidí jen své směny a hodiny.',
     'Úvazky HPP, DPP a DPČ s hlídáním limitů hodin.',
   ],
   provoz: [
@@ -22,6 +23,7 @@ export const UPSELL = {
   dostupnosti: [
     'Každý zaměstnanec zadá dostupnost sám ze svého telefonu.',
     'Žádosti o volno a dovolenou se schválením vedoucím.',
+    'Propojený ekosystém: dostupnost se rovnou promítne do návrhu rozpisu.',
     'Připomínka těm, kdo dostupnost ještě nevyplnili.',
   ],
   rozpis: [
@@ -33,7 +35,7 @@ export const UPSELL = {
   dochazka: [
     'Příchod a odchod přes vlastní telefon.',
     'Příplatky za víkend, svátek a noc spočítané automaticky.',
-    'Podklady pro mzdovou účetní jedním exportem.',
+    'Propojený ekosystém: odpracované hodiny jdou rovnou do podkladů pro mzdovou účetní.',
   ],
   kalkulacka: [
     'Hlídání marže u celého menu: hned vidíte, které produkty vydělávají nejmíň.',
@@ -41,7 +43,7 @@ export const UPSELL = {
   ],
   alergeny: [
     'Kartičky a menu ve vaší grafice podle vašeho grafického manuálu: logo, barvy, písma.',
-    'Alergeny se doplní samy z receptur, nic se nepřepisuje ručně.',
+    'Propojený ekosystém: alergeny se doplní samy z receptur, nic se nepřepisuje ručně.',
     'Menu v angličtině a němčině a QR kód na stůl.',
   ],
   nakup: [
@@ -67,7 +69,7 @@ export function upsellBox(path) {
     h(
       'div',
       { class: 'upsell-foot' },
-      h('a', { class: 'btn btn-sm', href: BUY_URL, target: '_blank', rel: 'noopener' }, 'Chci plnou verzi →'),
+      h('a', { class: 'btn btn-sm', href: '#/plna-verze' }, 'Co všechno umí plná verze →'),
       h('span', { class: 'faint small' }, 'Chcete to sdílené pro celý tým a napojené na mzdy? ', h('a', { href: AUDIT_URL, target: '_blank', rel: 'noopener' }, 'Audit zdarma →')),
     ),
   );

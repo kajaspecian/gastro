@@ -14,6 +14,7 @@ import * as pricing from './screens/pricing.js';
 import * as allergens from './screens/allergens.js';
 import * as shopping from './screens/shopping.js';
 import * as data from './screens/data.js';
+import * as full from './screens/full.js';
 
 export const ROUTES = [
   { path: '', n: '00', title: 'Přehled', short: 'Přehled', mod: dashboard, mobile: true },
@@ -26,6 +27,7 @@ export const ROUTES = [
   { path: 'alergeny', n: '07', title: 'Alergeny', short: 'Alergeny', mod: allergens },
   { path: 'nakup', n: '08', title: 'Nákupní seznam', short: 'Nákup', mod: shopping, mobile: true },
   { path: 'data', n: '09', title: 'Data a záloha', short: 'Data', mod: data },
+  { path: 'plna-verze', n: '10', title: 'Plná verze', short: 'Plná verze', mod: full },
 ];
 
 const root = document.getElementById('app');
@@ -117,10 +119,12 @@ function footer() {
           h('li', null, h('strong', null, 'Rozpis podle zákoníku práce. '), 'Odpočinek mezi směnami aspoň 11 hodin, v týdnu aspoň 35 hodin, směna nejvýš 12 hodin, přestávka nejpozději po 6 hodinách práce.'),
           h('li', null, h('strong', null, 'Krátký a dlouhý týden. '), 'Nerovnoměrné rozvržení pracovní doby a hlídání fondu pracovní doby za celé vyrovnávací období.'),
           h('li', null, h('strong', null, 'Dohodáři. '), 'Limity hodin u DPP a DPČ a rozvrh směn nejpozději 3 dny předem.'),
+          h('li', null, h('strong', null, 'Účty pro zaměstnance. '), 'Každý má vlastní přihlášení a vidí jen své směny a hodiny.'),
+          h('li', null, h('strong', null, 'Propojený ekosystém. '), 'Rozpis, docházka, mzdy, ceny, alergeny i nákup na sebe navazují. Jedna změna se propíše všude.'),
           h('li', null, h('strong', null, 'Osobní kalendář každého zaměstnance. '), 'Každý zadá dostupnost ze svého telefonu a schválené směny se mu samy propíšou do kalendáře.'),
           h('li', null, h('strong', null, 'Podklady pro mzdy. '), 'Docházka s příplatky jako podklad pro mzdovou účetní.'),
         ),
-        h('a', { class: 'btn', href: AUDIT_URL, target: '_blank', rel: 'noopener' }, 'Kontaktovat SpecAI →'),
+        h('div', { class: 'row' }, h('a', { class: 'btn', href: AUDIT_URL, target: '_blank', rel: 'noopener' }, 'Kontaktovat SpecAI →'), h('a', { href: '#/plna-verze' }, 'Co všechno umí plná verze')),
       ),
       h(
         'div',
@@ -156,7 +160,7 @@ function render() {
 
   root.replaceChildren(
     header(),
-    h('div', { class: 'shell' }, nav(route), h('main', { id: 'main', tabindex: '-1' }, content, upsellBox(route.path))),
+    h('div', { class: 'shell' }, nav(route), h('main', { id: 'main', tabindex: '-1' }, content, route.path === 'plna-verze' ? null : upsellBox(route.path))),
     footer(),
     h('div', { class: 'print-only print-foot' }, EXPORT_CREDIT),
   );

@@ -1,6 +1,6 @@
 // Single place for links, limits and labels.
 
-export const APP_VERSION = '0.2.0';
+export const APP_VERSION = '0.3.0';
 
 // Where "Audit zdarma" / "Kontaktovat SpecAI" lead. (specai.cz has no #audit anchor;
 // its "Audit zdarma" button points to #kontakt.)

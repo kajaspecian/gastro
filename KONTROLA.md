@@ -45,5 +45,5 @@ Ostatní body je potřeba projít ručně na skutečném telefonu.
 - [x] ✅ V repu nejsou secrets ani `.env`.
 
 ## Obsah
-- [ ] Ověřit znění 14 alergenů proti EUR-Lex (příloha II nař. 1169/2011) — z prostředí nebyl EUR-Lex dostupný.
-- [ ] Ověřit texty nabídky v patičce (zákoník práce, krátký/dlouhý týden) — jsou to sliby placené verze.
+- [x] Ověřit znění 14 alergenů proti EUR-Lex (příloha II nař. 1169/2011) — ověřil Kája 27. 11. 2026.
+- [x] Ověřit texty nabídky v patičce a v blocích plné verze — ověřil Kája 27. 11. 2026.

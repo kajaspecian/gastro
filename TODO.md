@@ -15,11 +15,10 @@
 
 ## Gastro ukázka
 
-- [ ] **Mobil předělat od základu (mobile-first, ne přeskládaný desktop).** Podle Káji to na telefonu vypadá jako „přeházená verze pro počítače“. Směr:
-  - navrhnout obrazovky nejdřív pro telefon (palec, jedna ruka, za barem) a desktop odvodit z nich,
-  - méně prvků na obrazovce, jedna hlavní akce dole na dosah palce,
-  - formuláře jako krokové listy (bottom sheet) místo dlouhých stránek,
-  - seznamy místo tabulek, větší dotykové plochy, žádné rozbalovací selecty v rozpisu,
-  - před stavbou udělat nejdřív návrh 2–3 klíčových obrazovek (Přehled, Rozpis, Docházka) ke schválení.
+- [ ] **Mobilní verzi udělat znovu a zvlášť, PC verze zůstává beze změny.** Na telefonu je toho přehršel. Směr:
+  - samostatné mobilní obrazovky jen pro to nejčastější za barem (dnešní směna, příchod/odchod, co chybí v rozpisu, nákup),
+  - méně prvků, jedna hlavní akce dole na dosah palce, formuláře jako panely zespodu,
+  - zbytek (kalkulačka, alergeny, provoz, data) na mobilu zjednodušit nebo odkázat na PC,
+  - nejdřív návrh 2–3 obrazovek ke schválení, pak stavba.
 - [ ] Projít ruční body v `KONTROLA.md` na skutečném iPhonu a Androidu.
 - [ ] Kartičky alergenů v tisku zmenšit o 1 %, jinak přetékají z papíru (A4). Týká se `css/print.css`, pravidla `.al-print .al-cards` a `.al-card`.

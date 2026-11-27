@@ -1,0 +1,12 @@
+{
+  "name": "Kavárna – ukázka SpecAI",
+  "short_name": "Kavárna",
+  "description": "Ukázka SpecAI pro kavárny. Data zůstávají jen ve vašem prohlížeči.",
+  "lang": "cs",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0C0E",
+  "theme_color": "#0B0C0E",
+  "icons": [{ "src": "assets/specai-mark-dark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

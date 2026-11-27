@@ -436,3 +436,11 @@ table.cmp td.cmp-full { color: var(--ink); }
   .row-between > .row:has(.btn-primary) { flex-wrap: nowrap; }
   .row-between > .row:has(.btn-primary) .btn { padding-inline: 12px; }
 }
+
+/* [10] steps, as on specai.cz [08] */
+.steps { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-4); }
+.step .h-card { margin: var(--space-1) 0 var(--space-2); }
+.step p { margin: 0; }
+@media (min-width: 640px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -36,6 +36,14 @@ const FLOWS = [
   },
 ];
 
+// Same steps as specai.cz, section [08] "Jak to probíhá".
+const STEPS = [
+  ['Audit zdržovačů', 'Zdarma, 30 minut. Sepíšeme, co vás zdržuje a kolik vás to stojí. Přehled vám zůstane, i když nic nekoupíte.'],
+  ['Ukázka', 'Do pár dnů vám ukážeme funkční návrh na vašem skutečném případu.'],
+  ['Pilot', 'Měsíc to zkoušíte v ostrém provozu. Na konci porovnáme, kolik času jste opravdu ušetřili.'],
+  ['Provoz', 'Systém běží, my ho udržujeme a vylepšujeme.'],
+];
+
 const COMPARE = [
   ['Kde jsou data', 'Jen ve vašem prohlížeči', 'Bezpečně v cloudu v EU, automatické zálohy'],
   ['Kolik lidí', `Nejvýš ${LIMITS.people}`, 'Bez limitu, víc provozoven'],
@@ -88,7 +96,7 @@ export function render() {
         null,
         h('p', { class: 'full-lead' }, 'Tuhle ukázku máte v jednom telefonu. Plnou verzi má', h('br'), h('span', { class: 'hl' }, 'celý tým, propojenou a podle zákona.')),
         h('p', { class: 'muted' }, 'Stavím ji na míru vašemu provozu: vaše směny, vaše pravidla, vaše grafika. Nic z toho, co jste si tu vyzkoušeli, nezahodíte.'),
-        h('button', { type: 'button', class: 'btn btn-ghost full-jump', onclick: () => document.getElementById('jak-zacit')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, 'Jak začít ↓'),
+        h('button', { type: 'button', class: 'btn btn-ghost full-jump', onclick: () => document.getElementById('jak-zacit')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, 'Jak to probíhá ↓'),
       ),
     ),
 
@@ -138,10 +146,14 @@ export function render() {
     h(
       'section',
       { class: 'full-close', id: 'jak-zacit', tabindex: '-1', aria: { labelledby: 'start-h' } },
-      h('p', { class: 'label' }, '// Jak začít'),
-      h('h2', { class: 'h-section', id: 'start-h' }, 'Začneme auditem zdarma'),
-      h('p', { class: 'muted' }, 'Za 30 minut projdeme, co vás v provozu zdržuje nejvíc, a řeknu vám na rovinu, co se vyplatí postavit a co ne. Bez závazku.'),
-      h('div', { class: 'row', style: { 'margin-top': '16px' } }, h('a', { class: 'btn btn-primary', href: BUY_URL, target: '_blank', rel: 'noopener' }, 'Chci plnou verzi →')),
+      h('p', { class: 'label' }, '// Jak to probíhá'),
+      h('h2', { class: 'h-section', id: 'start-h' }, 'Od schůzky k fungujícímu systému'),
+      h(
+        'ol',
+        { class: 'steps' },
+        STEPS.map(([t, d], i) => h('li', { class: 'step' }, h('p', { class: 'label' }, `[${String(i + 1).padStart(2, '0')}]`), h('h3', { class: 'h-card' }, t), h('p', { class: 'muted small' }, d))),
+      ),
+      h('div', { class: 'row', style: { 'margin-top': '24px' } }, h('a', { class: 'btn btn-primary', href: BUY_URL, target: '_blank', rel: 'noopener' }, 'Chci plnou verzi →')),
       h('p', { class: 'small faint', style: { 'margin-top': '16px' } }, DEMO_NOTE + '. ', h('a', { href: SPECAI_URL, target: '_blank', rel: 'noopener' }, 'specai.cz')),
     ),
   );

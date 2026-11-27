@@ -1,6 +1,6 @@
 // Offline support: precache the whole (small) app, serve cache-first.
 // Bump CACHE on every release. tests/sw.test.js checks that ASSETS lists every file.
-const CACHE = 'specai-gastro-v0.5.0';
+const CACHE = 'specai-gastro-v0.6.0';
 const ASSETS = [
   './',
   'index.html',
@@ -55,22 +55,22 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+// Network first: visitors always get the latest release; the cache is only the offline fallback.
+// (Cache-first used to keep showing an old version until several reloads.)
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(
-      (hit) =>
-        hit ||
-        fetch(req)
-          .then((res) => {
-            if (res.ok) {
-              const copy = res.clone();
-              caches.open(CACHE).then((c) => c.put(req, copy));
-            }
-            return res;
-          })
-          .catch(() => (req.mode === 'navigate' ? caches.match('index.html') : Response.error())),
-    ),
+    fetch(req, { cache: 'no-cache' })
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() =>
+        caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error())),
+      ),
   );
 });

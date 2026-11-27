@@ -18,17 +18,17 @@ import * as data from './screens/data.js';
 import * as full from './screens/full.js';
 
 export const ROUTES = [
-  { path: '', n: '00', title: 'Přehled', short: 'Přehled', mod: dashboard, mobile: true },
-  { path: 'tym', n: '01', title: 'Tým', short: 'Tým', mod: team },
-  { path: 'provoz', n: '02', title: 'Provoz a směny', short: 'Provoz', mod: operations },
-  { path: 'dostupnosti', n: '03', title: 'Dostupnosti', short: 'Kdo může', mod: availability },
-  { path: 'rozpis', n: '04', title: 'Rozpis směn', short: 'Rozpis', mod: schedule, mobile: true },
-  { path: 'dochazka', n: '05', title: 'Docházka', short: 'Docházka', mod: attendance, mobile: true },
-  { path: 'kalkulacka', n: '06', title: 'Kalkulačka ceny', short: 'Ceny', mod: pricing },
-  { path: 'alergeny', n: '07', title: 'Alergeny', short: 'Alergeny', mod: allergens },
-  { path: 'nakup', n: '08', title: 'Nákupní seznam', short: 'Nákup', mod: shopping, mobile: true },
-  { path: 'data', n: '09', title: 'Data a záloha', short: 'Data', mod: data },
-  { path: 'plna-verze', n: '10', title: 'Plná verze', short: 'Plná verze', mod: full },
+  { path: '', n: '00', title: 'Přehled', short: 'Přehled', icon: 'home', desc: 'Dnešní směny, kdo chybí, co dokoupit.', mod: dashboard, mobile: true },
+  { path: 'tym', n: '01', title: 'Tým', short: 'Tým', icon: 'users', desc: 'Lidé, role a sazby.', mod: team },
+  { path: 'provoz', n: '02', title: 'Provoz a směny', short: 'Provoz', icon: 'store', desc: 'Otevírací doba a typy směn.', mod: operations },
+  { path: 'dostupnosti', n: '03', title: 'Dostupnosti', short: 'Kdo může', icon: 'avail', desc: 'Kdo kdy může a nemůže.', mod: availability },
+  { path: 'rozpis', n: '04', title: 'Rozpis směn', short: 'Rozpis', icon: 'calendar', desc: 'Návrh a schválení týdne.', mod: schedule, mobile: true },
+  { path: 'dochazka', n: '05', title: 'Docházka', short: 'Docházka', icon: 'clock', desc: 'Příchody, odchody, měsíční přehled.', mod: attendance, mobile: true },
+  { path: 'kalkulacka', n: '06', title: 'Kalkulačka ceny', short: 'Ceny', icon: 'calc', desc: 'Náklad a marže nápojů.', mod: pricing },
+  { path: 'alergeny', n: '07', title: 'Alergeny', short: 'Alergeny', icon: 'tag', desc: 'Kartičky a řádky do menu.', mod: allergens },
+  { path: 'nakup', n: '08', title: 'Nákupní seznam', short: 'Nákup', icon: 'cart', desc: 'Co dokoupit a u koho.', mod: shopping, mobile: true },
+  { path: 'data', n: '09', title: 'Data a záloha', short: 'Data', icon: 'download', desc: 'Záloha, import, smazání.', mod: data },
+  { path: 'plna-verze', n: '10', title: 'Plná verze', short: 'Plná verze', icon: 'star', desc: 'Co umí verze pro celý tým.', mod: full },
 ];
 
 const root = document.getElementById('app');
@@ -60,9 +60,12 @@ function header(route) {
 }
 
 function nav(active) {
-  const mobileRoutes = ROUTES.filter((r) => r.mobile);
   const link = (r, cls) =>
-    h('li', { class: cls }, h('a', { href: `#/${r.path}`, aria: r === active ? { current: 'page' } : null, onclick: () => (moreOpen = false) }, h('span', { class: 'n' }, r.n), h('span', null, r.short)));
+    h(
+      'li',
+      { class: cls },
+      h('a', { href: `#/${r.path}`, aria: r === active ? { current: 'page' } : null, onclick: () => (moreOpen = false) }, icon(r.icon), h('span', { class: 'n' }, r.n), h('span', { class: 't' }, r.short)),
+    );
   const moreActive = !active.mobile;
   return [
     h(
@@ -80,23 +83,36 @@ function nav(active) {
             {
               type: 'button',
               class: 'nav-more',
+              id: 'nav-more',
               aria: { expanded: moreOpen, controls: 'more-sheet', current: moreActive ? 'page' : null },
               onclick: () => {
                 moreOpen = !moreOpen;
                 render();
+                if (moreOpen) document.querySelector('#more-sheet a')?.focus();
               },
             },
-            icon('menu'),
-            h('span', null, moreActive ? active.short : 'Více'),
+            icon(moreOpen ? 'x' : 'grid'),
+            h('span', { class: 't' }, 'Vše'),
           ),
         ),
       ),
     ),
     h(
       'div',
-      { id: 'more-sheet', class: 'more-sheet', hidden: !moreOpen },
-      ROUTES.filter((r) => !mobileRoutes.includes(r)).map((r) =>
-        h('a', { href: `#/${r.path}`, aria: r === active ? { current: 'page' } : null, onclick: () => (moreOpen = false) }, h('span', { class: 'n' }, `[${r.n}]`), h('span', null, r.title)),
+      { id: 'more-sheet', class: 'more-sheet', hidden: !moreOpen, role: 'dialog', aria: { label: 'Všechny obrazovky' } },
+      h('p', { class: 'label' }, '// Všechny obrazovky'),
+      h(
+        'div',
+        { class: 'more-grid' },
+        ROUTES.map((r) =>
+          h(
+            'a',
+            { href: `#/${r.path}`, class: ['more-item', r.path === 'plna-verze' && 'more-full'], aria: r === active ? { current: 'page' } : null, onclick: () => (moreOpen = false) },
+            icon(r.icon),
+            h('span', { class: 'more-t' }, r.title),
+            h('span', { class: 'more-d' }, r.desc),
+          ),
+        ),
       ),
     ),
   ];
@@ -197,6 +213,13 @@ function render() {
 window.addEventListener('hashchange', () => {
   moreOpen = false;
   render();
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && moreOpen) {
+    moreOpen = false;
+    render();
+    document.getElementById('nav-more')?.focus();
+  }
 });
 window.addEventListener('afterprint', () => delete document.documentElement.dataset.print);
 

@@ -1,5 +1,5 @@
 // [10] Plná verze: the closing "what you get" screen.
-import { h, screenHead } from '../ui.js';
+import { h, screenHead, MARK_DRAFT_PATH } from '../ui.js';
 import { BUY_URL, SPECAI_URL, DEMO_NOTE, LIMITS } from '../config.js';
 
 // Each flow: nodes in order. demo:true = part of this demo, otherwise only in the full version.
@@ -65,9 +65,9 @@ function transition() {
   };
   // left: draft (dashed square)
   add('path', { d: corners, class: 'mark-corners' });
-  add('rect', { x: 13, y: 13, width: 12, height: 12, class: 'mark-draft' });
+  add('path', { d: MARK_DRAFT_PATH, class: 'mark-draft' });
   // arrow, centred between the two marks (38 … 98, axis y = 19)
-  add('path', { d: 'M56 19h22M72 13l6 6-6 6', class: 'full-transition-arrow' });
+  add('path', { d: 'M57 19h22M73 13l6 6-6 6', class: 'full-transition-arrow' });
   // right: approved (solid square), mirrored position
   add('path', { d: corners, class: 'mark-corners', transform: 'translate(98 0)' });
   add('rect', { x: 111, y: 13, width: 12, height: 12, class: 'mark-square' });

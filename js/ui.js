@@ -51,6 +51,15 @@ export function icon(name, label) {
     calendar: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
     clock: 'M12 7v5l3 3M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18',
     magic: 'M5 19L19 5M15 4v3M19 9h-3M8 4v2M4 8h2',
+    home: 'M4 11l8-7 8 7M6 9v11h12V9',
+    users: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2.3 3 5',
+    store: 'M4 9l2-5h12l2 5M4 9h16v11H4zM9 20v-6h6v6',
+    grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+    tag: 'M3 12V4h8l9 9-8 8z M7.5 7.5h.01',
+    cart: 'M3 4h3l2 11h10l2-8H7M9 20h.01M17 20h.01',
+    calc: 'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',
+    star: 'M12 3l2.6 6 6.4.6-4.8 4.3 1.4 6.3L12 17l-5.6 3.2 1.4-6.3L3 9.6 9.4 9z',
+    avail: 'M4 4h16v16H4zM4 9h16M9 9v11M8 14l1.5 1.5L12 13',
   };
   const svg = document.createElementNS(SVG, 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
@@ -78,15 +87,26 @@ export function mark(variant = 'approved', size = 22) {
   const p = document.createElementNS(SVG, 'path');
   p.setAttribute('d', 'M2 12V2h10M26 2h10v10M36 26v10H26M12 36H2V26');
   p.setAttribute('class', 'mark-corners');
-  const r = document.createElementNS(SVG, 'rect');
-  r.setAttribute('x', '13');
-  r.setAttribute('y', '13');
-  r.setAttribute('width', '12');
-  r.setAttribute('height', '12');
-  r.setAttribute('class', variant === 'draft' ? 'mark-draft' : 'mark-square');
-  svg.append(p, r);
+  let inner;
+  if (variant === 'draft') {
+    inner = document.createElementNS(SVG, 'path');
+    inner.setAttribute('d', MARK_DRAFT_PATH);
+    inner.setAttribute('class', 'mark-draft');
+  } else {
+    inner = document.createElementNS(SVG, 'rect');
+    inner.setAttribute('x', '13');
+    inner.setAttribute('y', '13');
+    inner.setAttribute('width', '12');
+    inner.setAttribute('height', '12');
+    inner.setAttribute('class', 'mark-square');
+  }
+  svg.append(p, inner);
   return svg;
 }
+
+// Draft square per the brand manual: an "L" in each corner (arm 3) and one dash (2) in the
+// middle of each side, gaps 2. Symmetric on purpose; never a generic stroke-dasharray.
+export const MARK_DRAFT_PATH = 'M13 16v-3h3M22 13h3v3M25 22v3h-3M16 25h-3v-3M18 13h2M25 18v2M20 25h-2M13 20v-2';
 
 export function btn(label, onclick, opts = {}) {
   return h(

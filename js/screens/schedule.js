@@ -9,6 +9,8 @@ import { buildICS } from '../lib/ics.js';
 import { personById, selectedWeek, setSelectedWeek, scheduleFor, availabilityFor, minutesInWeek, hours, roleLabel, slug } from './common.js';
 
 let dragId = null;
+let mobileDay = null; // 1..7, the day shown on phones
+let mobileWeek = null;
 
 export function render({ rerender }) {
   const s = getState();
@@ -160,24 +162,52 @@ export function render({ rerender }) {
     ),
   );
 
-  // mobile list by day
-  const daysList = h(
+  // mobile: day tabs + one day at a time (desktop keeps the full week grid)
+  if (mobileWeek !== wk || !mobileDay) {
+    mobileWeek = wk;
+    const ti = dates.indexOf(today);
+    mobileDay = ti >= 0 ? ti + 1 : 1;
+  }
+  const dayHasGap = (day) => ops.shiftTypes.some((st) => neededFor(day, st, ops) > sched.assignments.filter((a) => a.day === day && a.shiftTypeId === st.id).length);
+  const dayTabs = h(
     'div',
-    { class: 'sched-days' },
-    dates.map((d, i) => {
-      const day = i + 1;
-      const closed = ops.openingHours[String(day)] === null;
-      const sts = ops.shiftTypes.filter((st) => neededFor(day, st, ops) || sched.assignments.some((a) => a.day === day && a.shiftTypeId === st.id));
-      return h(
-        'section',
-        { class: ['sday', d === today && 'today'], aria: { label: `${DAY_NAMES[i]} ${shortDate(d)}` } },
-        h('div', { class: 'sday-head' }, h('strong', null, `${DAY_NAMES[i]} ${shortDate(d)}`), d === today ? h('span', { class: 'chip chip-muted' }, 'dnes') : null),
-        closed || !sts.length
-          ? h('p', { class: 'faint small' }, 'zavřeno')
-          : sts.map((st) => h('div', { class: 'slot' }, h('div', { class: 'slot-head' }, h('span', null, st.name), h('span', { class: 't' }, `${st.start}–${st.end}`)), slotContent(day, st))),
-      );
-    }),
+    { class: 'day-tabs', role: 'tablist', aria: { label: 'Den v týdnu' } },
+    dates.map((d, i) =>
+      h(
+        'button',
+        {
+          type: 'button',
+          role: 'tab',
+          id: `day-tab-${i + 1}`,
+          class: ['day-tab', d === today && 'is-today'],
+          aria: { selected: mobileDay === i + 1, label: `${DAY_NAMES[i]} ${shortDate(d)}${dayHasGap(i + 1) ? ', chybí lidi' : ''}` },
+          onclick: () => {
+            mobileDay = i + 1;
+            rerender();
+          },
+        },
+        h('span', { class: 'dn' }, DAY_SHORT[i]),
+        h('span', { class: 'dd' }, String(Number(d.slice(8)))),
+        dayHasGap(i + 1) ? h('span', { class: 'gap-dot', aria: { hidden: 'true' } }) : null,
+      ),
+    ),
   );
+  const oneDay = (() => {
+    const i = mobileDay - 1;
+    const day = mobileDay;
+    const d = dates[i];
+    const closed = ops.openingHours[String(day)] === null;
+    const sts = ops.shiftTypes.filter((st) => neededFor(day, st, ops) || sched.assignments.some((a) => a.day === day && a.shiftTypeId === st.id));
+    return h(
+      'section',
+      { class: ['sday', d === today && 'today'], aria: { label: `${DAY_NAMES[i]} ${shortDate(d)}` } },
+      h('div', { class: 'sday-head' }, h('strong', null, `${DAY_NAMES[i]} ${shortDate(d)}`), d === today ? h('span', { class: 'chip chip-muted' }, 'dnes') : null),
+      closed || !sts.length
+        ? h('p', { class: 'faint small' }, 'zavřeno')
+        : sts.map((st) => h('div', { class: 'slot' }, h('div', { class: 'slot-head' }, h('span', null, st.name), h('span', { class: 't' }, `${st.start}–${st.end}`)), slotContent(day, st))),
+    );
+  })();
+  const daysList = h('div', { class: 'sched-days' }, dayTabs, oneDay);
 
   // hours per person
   const mins = minutesInWeek(wk);

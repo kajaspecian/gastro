@@ -31,13 +31,12 @@ export const UPSELL = {
     'Výměna směn mezi kolegy se schválením a upozorněním.',
   ],
   dochazka: [
-    'Příchod a odchod přes tablet u baru nebo vlastní telefon.',
+    'Příchod a odchod přes vlastní telefon.',
     'Příplatky za víkend, svátek a noc spočítané automaticky.',
     'Podklady pro mzdovou účetní jedním exportem.',
   ],
   kalkulacka: [
-    'Hlídání marže u celého menu: hned vidíte, které nápoje vydělávají nejmíň.',
-    'Upozornění, když dodavatel zdraží surovinu a marže klesne.',
+    'Hlídání marže u celého menu: hned vidíte, které produkty vydělávají nejmíň.',
     'Přepočet celého ceníku jedním kliknutím.',
   ],
   alergeny: [

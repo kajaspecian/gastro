@@ -202,7 +202,6 @@ Navigace: na mobilu spodní lišta s 5 položkami + „Více“, na desktopu bo�
 
 - **Sdílení v týmu.** Data jsou v jednom prohlížeči, takže dostupnosti zadává vedoucí za všechny. Každý ze svého telefonu je zadat nemůže. ⚠️ Viz otázka č. 1.
 - Přihlášení, role a oprávnění (zaměstnanec vidí jen své).
-- Napojení na pokladnu (tržby, prodané kusy → skutečná marže).
 - Mzdy, zákonné limity (odpočinek mezi směnami, přestávky dle ZP, DPP/DPČ), export pro účetní.
 - Víc než 6 lidí, víc provozoven.
 - Notifikace (SMS, push, e-mail) o rozpisu a výměně směn.
@@ -295,7 +294,7 @@ Navigace: na mobilu spodní lišta s 5 položkami + „Více“, na desktopu bo�
 - [ ] Krátký a dlouhý týden (nerovnoměrné rozvržení) a fond pracovní doby za vyrovnávací období.
 - [ ] DPP/DPČ: limity hodin, rozvrh nejpozději 3 dny předem.
 - [ ] Značka SpecAI i v CSV exportech (hlavičkový řádek) bez rozbití importu do mzdového softwaru — např. jako samostatný list v XLSX.
-- [ ] Napojení na pokladnu (tržby, prodané kusy → skutečná marže) a podklady pro mzdy.
+- [ ] Podklady pro mzdy (příplatky, export pro mzdovou účetní). Pokladnu zatím nenabízíme, případně ad hoc.
 - [ ] Víc než 6 lidí, víc provozoven.
 - [ ] Výměna směn mezi zaměstnanci a notifikace.
 - [ ] Sklad a automatické objednávky u dodavatelů.

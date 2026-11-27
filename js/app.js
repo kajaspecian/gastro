@@ -1,7 +1,8 @@
 // App shell: header, navigation, router, footer CTA.
-import { h, mark, icon, auditStrip } from './ui.js';
+import { h, mark, icon } from './ui.js';
+import { upsellBox } from './upsell.js';
 import { load, subscribe, storageOk, storageError } from './store.js';
-import { AUDIT_URL, SPECAI_URL, DEMO_NOTE, EXPORT_CREDIT, APP_VERSION } from './config.js';
+import { AUDIT_URL, BUY_URL, SPECAI_URL, DEMO_NOTE, EXPORT_CREDIT, APP_VERSION } from './config.js';
 
 import * as dashboard from './screens/dashboard.js';
 import * as team from './screens/team.js';
@@ -48,6 +49,7 @@ function header() {
       { class: 'topbar-in' },
       h('a', { class: 'brand', href: '#/', aria: { label: 'SpecAI – ukázka pro kavárny, přehled' } }, mark('approved', 24), h('span', { class: 'wordmark' }, 'SPECAI'), h('span', { class: 'brand-sub' }, '/ gastro')),
       h('p', { class: 'demo-badge', role: 'note' }, DEMO_NOTE),
+      h('a', { class: 'btn btn-sm buy-btn', href: BUY_URL, target: '_blank', rel: 'noopener' }, 'Chci plnou verzi →'),
     ),
     !storageOk() ? h('p', { class: 'store-warn', role: 'alert' }, storageError() || 'Data se neukládají.') : null,
   );
@@ -116,7 +118,7 @@ function footer() {
           h('li', null, h('strong', null, 'Krátký a dlouhý týden. '), 'Nerovnoměrné rozvržení pracovní doby a hlídání fondu pracovní doby za celé vyrovnávací období.'),
           h('li', null, h('strong', null, 'Dohodáři. '), 'Limity hodin u DPP a DPČ a rozvrh směn nejpozději 3 dny předem.'),
           h('li', null, h('strong', null, 'Osobní kalendář každého zaměstnance. '), 'Každý zadá dostupnost ze svého telefonu a schválené směny se mu samy propíšou do kalendáře.'),
-          h('li', null, h('strong', null, 'Pokladna a mzdy. '), 'Docházka jako podklad pro mzdovou účetní, tržby a skutečná marže z pokladny.'),
+          h('li', null, h('strong', null, 'Podklady pro mzdy. '), 'Docházka s příplatky jako podklad pro mzdovou účetní.'),
         ),
         h('a', { class: 'btn', href: AUDIT_URL, target: '_blank', rel: 'noopener' }, 'Kontaktovat SpecAI →'),
       ),
@@ -154,7 +156,7 @@ function render() {
 
   root.replaceChildren(
     header(),
-    h('div', { class: 'shell' }, nav(route), h('main', { id: 'main', tabindex: '-1' }, content, auditStrip())),
+    h('div', { class: 'shell' }, nav(route), h('main', { id: 'main', tabindex: '-1' }, content, upsellBox(route.path))),
     footer(),
     h('div', { class: 'print-only print-foot' }, EXPORT_CREDIT),
   );

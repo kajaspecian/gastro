@@ -1,5 +1,5 @@
 // Tiny DOM helpers. No innerHTML with user data: everything goes through h().
-import { AUDIT_URL, EXPORT_CREDIT } from './config.js';
+import { EXPORT_CREDIT } from './config.js';
 
 /**
  * h('button', { class: 'btn', onclick: fn, aria: { label: 'Smazat' } }, 'text', child)
@@ -118,15 +118,6 @@ export function field(label, input, hint) {
   const id = input.id || `f_${Math.random().toString(36).slice(2, 8)}`;
   input.id = id;
   return h('div', { class: 'field' }, h('label', { for: id }, label), input, hint ? h('p', { class: 'hint' }, hint) : null);
-}
-
-export function auditStrip() {
-  return h(
-    'aside',
-    { class: 'audit-strip no-print', aria: { label: 'Nabídka SpecAI' } },
-    h('span', null, 'Chcete to sdílené pro celý tým, napojené na pokladnu a mzdy?'),
-    h('a', { href: AUDIT_URL, target: '_blank', rel: 'noopener' }, 'Audit zdarma →'),
-  );
 }
 
 /** Lines shown only in print/PDF. */

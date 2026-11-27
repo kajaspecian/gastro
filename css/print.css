@@ -10,7 +10,7 @@
   }
   html[data-print="landscape"] body { page: landscape; }
   body { background: #fff; color: #000; font-size: 11pt; min-height: 0; }
-  .topbar, .nav, .more-sheet, .site-foot, .audit-strip, .no-print, .toasts, .skip, .store-warn, button, .btn, select.add-sel { display: none !important; }
+  .topbar, .nav, .more-sheet, .site-foot, .upsell, .no-print, .toasts, .skip, .store-warn, button, .btn, select.add-sel { display: none !important; }
   .shell { display: block; }
   main { padding: 0 !important; }
   .print-only { display: block; }
